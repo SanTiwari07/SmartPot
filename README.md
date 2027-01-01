@@ -1,129 +1,75 @@
-# 🌱 SmartPot – IoT Plant Monitoring System  
-
-This project is a **Smart Plant Monitoring System** built using **ESP32**, **DHT22**, **Soil Moisture Sensor**, **LCD Display (I2C)**, and a **Buzzer**.  
-It monitors **temperature, humidity, and soil moisture** in real-time, alerts the user via buzzer + LCD when conditions are abnormal, and ensures your plant stays healthy!  
-
-🔗 [Live Wokwi Simulation](https://wokwi.com/projects/439905054035220481)  
-
----
-
-## 📌 Features  
-- 🌡️ **Temperature Monitoring** (via DHT22 sensor)  
-- 💧 **Soil Moisture Detection** (custom ADC simulation in Wokwi)  
-- 💨 **Humidity Monitoring**  
-- 🔔 **Alerts with Buzzer** when conditions go critical  
-- 📟 **16x2 LCD Display** with I2C interface for live updates  
-- 🖥️ **Serial Monitor Debugging** for sensor values  
-
----
-
-## 🛠️ Components Used  
-- **ESP32 Devkit V4**  
-- **DHT22 Temperature & Humidity Sensor**  
-- **Soil Moisture Sensor** (custom Wokwi simulation chip)  
-- **16x2 LCD with I2C Module**  
-- **Active Buzzer**  
-
----
-
-## 🔌 Circuit Connections  
-
-| Component | Pin (ESP32) | Notes |
-|-----------|-------------|-------|
-| LCD VCC   | 5V          | Power supply |
-| LCD GND   | GND         | Ground |
-| LCD SDA   | GPIO 32     | I2C Data |
-| LCD SCL   | GPIO 33     | I2C Clock |
-| DHT22 VCC | 3.3V        | Power supply |
-| DHT22 GND | GND         | Ground |
-| DHT22 Data| GPIO 4      | Data pin |
-| Soil Sensor VCC | 3.3V | Power supply |
-| Soil Sensor GND | GND | Ground |
-| Soil Sensor SIG | GPIO 35 | ADC input |
-| Buzzer (+) | GPIO 5 | Signal control |
-| Buzzer (–) | GND | Ground |
-
----
-
-## 📷 Wokwi Setup Screenshot  
 <p align="center">
-  <img width="634" height="717" alt="image" src="https://github.com/user-attachments/assets/2c804661-e4b6-4ef5-bf70-297aa0ff94a7" />
+  <img src="docs/images/banner.webp" width="100%" alt="Smart Pot: tells you when your plant needs water.">
 </p>
 
+<h1 align="center">Smart Pot</h1>
 
+<p align="center">
+  <strong>A plant pot that tells you what is wrong.</strong><br>
+  An ESP32 project you can try online, with no hardware.
+</p>
 
+<p align="center">
+  <a href="https://wokwi.com/projects/439905054035220481"><img src="https://img.shields.io/badge/Try_the_simulation-0f7f9e?style=for-the-badge&logo=espressif&logoColor=white" alt="Try the simulation"></a>
+  <a href="https://santiwari07.github.io/projects/smart-pot/"><img src="https://img.shields.io/badge/Project_page-0F172A?style=for-the-badge&logo=github&logoColor=white" alt="Project page"></a>
+</p>
 
----
+Plants do not complain. They just droop. This pot checks the air and the soil every two seconds, and beeps when something is off.
 
-## 💻 Code Explanation  
-- Reads **temperature & humidity** from DHT22.  
-- Reads **soil moisture** (ADC, mapped to 0–100%).  
-- Displays values and status messages on **LCD**.  
-- **Conditions checked:**  
-  - Normal: `20–35°C`, `40–70% humidity`, `44–68% soil moisture`.  
-  - Otherwise, buzzer alerts and LCD shows warning.  
-- Handles multiple **critical condition combinations** (e.g., *High Temp + Low Moisture*).  
+<p align="center">
+  <img src="docs/images/circuit.webp" width="58%" alt="Wokwi circuit: ESP32 with a soil moisture sensor, a DHT22, a buzzer and a 16x2 screen">
+</p>
 
----
+## What it watches
 
-## 🚀 Getting Started  
+| | Happy | Warns you |
+|---|---|---|
+| **Temperature** | 20 to 35 °C | below 18 or above 37 °C |
+| **Humidity** | 40 to 70% | below 35 or above 75% |
+| **Soil** | 44 to 68% | below 40 or above 72% |
 
-### 1. Clone this repo  
-```bash
-git clone https://github.com/your-username/SmartPot.git
-cd SmartPot
-```
+When all three are happy, the screen says so:
 
-### 2. Open in [Wokwi](https://wokwi.com)  
-Upload the JSON project file to simulate the circuit online.  
-
-### 3. Run Locally (ESP32 + Arduino IDE)  
-- Install Arduino IDE  
-- Add ESP32 board support via Boards Manager  
-- Install required libraries:  
-  - `LiquidCrystal_I2C`  
-  - `DHT sensor library`  
-- Upload the code to ESP32  
-
----
-
-## 📊 Sample Output (Serial Monitor)  
-```
-Temp: 28.50 *C
-Humidity: 55.20 %
-Soil Moisture: 61 %
----------------------
-```
-
-LCD Output (Normal Conditions):  
-```
+```text
 All Good!
 Plant is Happy :)
 ```
 
-LCD Output (Critical Example):  
-```
+When the soil is dry, it beeps and tells you what to do:
+
+```text
 Low Moisture!
 Water Needed
 ```
 
----
+If all three are bad at once, it says "All Critical! Check Plant!".
 
-## 📝 Custom Soil Moisture Sensor (Wokwi)  
-This project uses a **custom chip** in Wokwi to simulate soil moisture (0–4095 ADC).  
-It converts ADC to percentage and outputs voltage accordingly.  
+## Good to know
 
-Control Slider: **0 → 4095** (Dry → Wet).  
+- **This is a simulation.** It runs on Wokwi, not on a real plant.
+- **Two problems at once?** It shows most pairs together, like "High Temp & Low Moisture!".
+- **In between happy and warning it only beeps.** At 36 °C, for example, you hear it but the screen does not say why.
+- Wokwi has no soil sensor, so I wrote one: [`soil-moisture-sensor.chip.c`](soil-moisture-sensor.chip.c).
 
----
+<details>
+<summary><strong>Wiring</strong></summary>
 
-## 📌 Author  
-👨‍💻 **Sanskar Tiwari (SanTiwari07)**  
-- 🎓 ENTC Engineering Student  
-- ⚡ Enthusiast in IoT, Robotics, and Automation  
+<br>
 
----
+| Part | ESP32 pin |
+|---|---|
+| Screen data (SDA) | 32 |
+| Screen clock (SCL) | 33 |
+| DHT22 data | 4 |
+| Soil sensor | 35 |
+| Buzzer | 5 |
+
+</details>
+
+This project is finished and archived. Thank you for stopping by.
 
 ## Licence
 
 © 2026 Sanskar Tiwari. All rights reserved. You may view this project, but you need my written permission to use any part of it. See [LICENSE](LICENSE).
+
+<p align="center"><sub><b>Smart Pot</b> · <a href="https://santiwari07.github.io">More projects by Sanskar Tiwari</a></sub></p>

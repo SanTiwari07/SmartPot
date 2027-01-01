@@ -64,40 +64,6 @@ void loop() {
       lcd.setCursor(0, 1);
       lcd.print("Check Plant!");
     }
-    else if (t < 18) {
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Low Temp!");
-    }
-    else if (t > 37) {
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("High Temp!");
-    }
-    else if (soilMoisturePercentage < 40) {
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Low Moisture!");
-      lcd.setCursor(0, 1);
-      lcd.print("Water Needed");
-    }
-    else if (soilMoisturePercentage > 72) {
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("High Moisture!");
-      lcd.setCursor(0, 1);
-      lcd.print("Stop Watering");
-    }
-    else if (h > 75) {
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("High Humidity!");
-    }
-    else if (h < 35) {
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Low Humidity!");
-    }
     else if (t > 37 && h > 75) {
       lcd.clear();
       lcd.setCursor(0, 0);
@@ -153,6 +119,40 @@ void loop() {
       lcd.print("Low Humidity &");
       lcd.setCursor(0, 1);
       lcd.print("Low Moisture!");
+    }
+    else if (t < 18) {
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("Low Temp!");
+    }
+    else if (t > 37) {
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("High Temp!");
+    }
+    else if (soilMoisturePercentage < 40) {
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("Low Moisture!");
+      lcd.setCursor(0, 1);
+      lcd.print("Water Needed");
+    }
+    else if (soilMoisturePercentage > 72) {
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("High Moisture!");
+      lcd.setCursor(0, 1);
+      lcd.print("Stop Watering");
+    }
+    else if (h > 75) {
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("High Humidity!");
+    }
+    else if (h < 35) {
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("Low Humidity!");
     }
     
   }
