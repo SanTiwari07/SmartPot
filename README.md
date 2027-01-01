@@ -124,5 +124,6 @@ Control Slider: **0 → 4095** (Dry → Wet).
 
 ---
 
-## 📜 License  
-This project is open-source under the **MIT License**.  
+## Licence
+
+© 2026 Sanskar Tiwari. All rights reserved. You may view this project, but you need my written permission to use any part of it. See [LICENSE](LICENSE).
